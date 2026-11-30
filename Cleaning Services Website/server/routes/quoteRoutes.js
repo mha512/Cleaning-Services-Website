@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const { body } = require('express-validator');
 const { createQuote, getQuotes } = require('../controllers/quoteController');
 const validateRequest = require('../middleware/validateRequest');
@@ -33,6 +33,6 @@ const quoteValidation = [
     .withMessage('Message cannot exceed 2000 characters'),
 ];
 
-router.route('/').get(getQuotes).post(quoteValidation, validateRequest, createQuote);
+router.post('/', quoteValidation, validateRequest, createQuote);
 
 module.exports = router;

@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const { body } = require('express-validator');
 const { createContact, getContacts } = require('../controllers/contactController');
 const validateRequest = require('../middleware/validateRequest');
@@ -17,6 +17,6 @@ const contactValidation = [
   body('message').trim().notEmpty().withMessage('Message is required'),
 ];
 
-router.route('/').get(getContacts).post(contactValidation, validateRequest, createContact);
+router.post('/', contactValidation, validateRequest, createContact);
 
 module.exports = router;

@@ -42,11 +42,22 @@ app.use('/api/contacts', contactRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-const startServer = async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-  });
+// Connect to database (reuses the connection if already connected)
+let ready;
+const init = async () => {
+  if (!ready) ready = connectDB();
+  const connected = await ready;
+  if (!connected) ready = undefined;
 };
 
-startServer();
+// Start a normal server everywhere except Vercel
+if (!process.env.VERCEL) {
+  init().then(() => {
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    });
+  });
+}
+
+module.exports = app;
+module.exports.init = init;

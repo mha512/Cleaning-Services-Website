@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Aurum Cleaning Services — MERN Stack Website
 
 A complete, production-quality MERN stack web application for **Aurum Cleaning Services**, featuring a reference-inspired UI/UX, 4 full pages (`Home`, `Services`, `About Us`, `Contact / Get a Quote`), Framer Motion animations, responsive mobile/tablet/desktop layouts, and an Express + MongoDB REST API.
@@ -73,3 +74,6 @@ Visit `http://localhost:5173` in your browser.
 - `GET /api/quotes` — Retrieve latest quote requests
 - `POST /api/contacts` — Submit a general contact inquiry
 - `GET /api/contacts` — Retrieve latest contact inquiries
+=======
+# Cleaning-Services-Website
+>>>>>>> 544ac28002d729f6b8dc831fc1896f6e2af9e4bd
